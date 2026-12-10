@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/* Identité visuelle Salles Mauritanie : beige, blanc cassé et doré */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+
+  --color-ivoire: #fbf8f2;      /* blanc cassé (fond) */
+  --color-creme: #f5eee2;
+  --color-beige-100: #efe6d6;
+  --color-beige-200: #e4d5bc;
+  --color-beige-300: #d6c19f;
+  --color-or-300: #dcc28a;
+  --color-or-400: #c9a24d;
+  --color-or-500: #b08a3e;      /* doré principal */
+  --color-or-600: #8f6f2e;
+  --color-encre: #3b3226;       /* texte principal */
+  --color-encre-doux: #6b5e4c;  /* texte secondaire */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ivoire font-sans text-encre antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .conteneur {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .champ {
+    @apply w-full rounded-xl border border-beige-200 bg-white px-4 py-3 text-sm text-encre placeholder:text-encre-doux/60 outline-none transition focus:border-or-400 focus:ring-2 focus:ring-or-300/40;
+  }
+  .etiquette {
+    @apply mb-1.5 block text-xs font-medium tracking-wide text-encre-doux uppercase;
+  }
+}
